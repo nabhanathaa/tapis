@@ -14,7 +14,7 @@
       merchant: function () { A.viewMerchant(p[1]); }, jejaring: function () { A.viewJejaring(p[1]); },
       kasus: function () { p[1] ? A.viewKasusDetail(p[1]) : A.viewKasus(); }, ltkm: A.viewKasus, pengawasan: A.viewPengawasan,
       bukti: function () { A.viewBukti(p[1]); }, simulator: function () { A.viewSimulator(p[1]); },
-      data: A.viewData, menu: A.viewMenu, akun: A.viewAkun, panduan: A.viewPanduan, tentang: A.viewTentang
+      data: A.viewData, menu: A.viewMenu, akun: A.viewAkun, panduan: A.viewPanduan, tentang: A.viewTentang, kalimantan: A.viewKalimantan
     };
     (map[v] || A.viewBeranda)();
   }

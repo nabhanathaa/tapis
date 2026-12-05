@@ -129,7 +129,7 @@
 
       var infoBanner = '';
       if (qFilter === 'kuning') infoBanner = '<div class="note mb12"><b>Protokol Level Kuning:</b> Tepat 1 sinyal kuat aktif. Dipantau otomatis tanpa pemeriksaan dan tanpa pembatasan transaksi.</div>';
-      if (qFilter === 'merah') infoBanner = '<div class="warnnote mb12"><b>Protokol Level Merah:</b> Telah diverifikasi bukti manusia dan disetujui 2 pejabat kepatuhan (maks. 5 hari kerja, UU 8/2010 Ps. 26).</div>';
+      if (qFilter === 'merah') infoBanner = '<div class="warnnote mb12"><b>Protokol Level Merah:</b> Telah diverifikasi bukti oleh petugas dan disetujui 2 pejabat kepatuhan (maks. 5 hari kerja, UU 8/2010 Ps. 26).</div>';
       if (qFilter === 'hijau') infoBanner = '<div class="umkm-protect-box mb12">' + icon('shield') + '<div><b>Protokol Level Hijau (UMKM Terlindungi):</b> Mencakup usaha normal, usaha yang dikoreksi setelah klarifikasi, dan usaha dengan sinyal lemah wajar.</div></div>';
 
       body += infoBanner +
@@ -260,7 +260,7 @@
         kv('Kecukupan Bukti', '<b>' + bs.label + '</b> (' + bs.n + ' bukti)') +
         kv('Keberatan', c.keberatan ? c.keberatan.status : 'Tidak ada') +
       '</dl>' +
-      (c.status === 'Tidak terbukti' ? '<div class="umkm-protect-box mt8">' + icon('shield') + '<div><b>Telah Dikoreksi ke Hijau:</b> Pemeriksaan manusia membuktikan aktivitas usaha wajar.</div></div>' : '') +
+      (c.status === 'Tidak terbukti' ? '<div class="umkm-protect-box mt8">' + icon('shield') + '<div><b>Telah Dikoreksi ke Hijau:</b> Pemeriksaan petugas membuktikan aktivitas usaha wajar.</div></div>' : '') +
       '<a class="btn block mt8" href="#/kasus/' + c.id + '">' + icon('folder') + 'Buka Berkas Pemeriksaan ' + c.id + '</a>' +
     '</div>';
   }
@@ -268,7 +268,7 @@
   function viewMerchant(id) {
     var m = T.byId(id); if (!m) return viewAntrean();
     var lv = A.effLevel(m), c = A.caseOf(m.id), u = me(), n = m.nGroups, qr = A.antrean().filter(function (x) { return x.m === m; })[0];
-    var rule = lv === 'merah' ? 'Penundaan sementara disetujui oleh 2 pejabat kepatuhan setelah verifikasi bukti manusia (maks. 5 hari kerja, UU 8/2010 Ps. 26).' :
+    var rule = lv === 'merah' ? 'Penundaan sementara disetujui oleh 2 pejabat kepatuhan setelah verifikasi bukti oleh petugas (maks. 5 hari kerja, UU 8/2010 Ps. 26).' :
       c && c.status === 'Tidak terbukti' ? 'Penapisan awal menandai Oranye (' + n + '/3 pilar), namun verifikasi lapangan membuktikan usaha wajar. Dikoreksi penuh ke Hijau.' :
       m.level === 'oranye' ? 'Mengaktifkan ' + n + ' dari 3 pilar sinyal kuat (&ge;2 terpenuhi). Masuk antrean verifikasi analis tanpa pembatasan sepihak.' :
       m.level === 'kuning' ? 'Hanya 1 pilar sinyal kuat yang aktif. Sesuai aturan 2-dari-3, merchant dipantau otomatis tanpa gangguan.' :

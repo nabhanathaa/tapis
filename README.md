@@ -1,6 +1,15 @@
-# TAPIS — Sistem Penapisan Risiko & Surveilans Merchant QRIS
+# TAPIS: Penapisan Merchant QRIS Berkeadilan
 
-**TAPIS** adalah prototipe sistem pendukung keputusan (*Decision Support System* / *SupTech-RegTech*) untuk penapisan risiko dan prioritisasi pemeriksaan merchant QRIS guna memutus aliran deposit judi daring **tanpa menjerat UMKM yang jujur**. Dirancang dengan arsitektur web murni (HTML/CSS/JS tanpa *build step*) agar ringan, transparan, dan dapat dijalankan langsung di peramban maupun GitHub Pages.
+**TAPIS** adalah purwarupa sistem pendukung keputusan untuk penapisan dan prioritisasi pemeriksaan merchant QRIS dalam pengawasan deposit judi daring, dengan perlindungan bagi UMKM yang sah. Skor hanya mengurutkan antrean; keputusan pembatasan tetap diambil petugas setelah verifikasi bukti, disertai kartu alasan dan hak keberatan merchant.
+
+Purwarupa ini menyertai karya tulis **"TAPIS: Penapisan Merchant QRIS Berkeadilan untuk Pengawasan Deposit Judi Daring dan Perlindungan UMKM Borneo"** oleh Tim Coba-coba (Nabhan Athallah dan Maulidia Destariani, Politeknik Statistika STIS) untuk **LKTI FISIP Universitas Palangka Raya 2026 (Borneo Impact)**, subtema Kesejahteraan Sosial.
+
+- Aplikasi: https://nabhanathaa.github.io/tapis/
+- Halaman konteks Kalimantan: https://nabhanathaa.github.io/tapis/#/kalimantan
+
+> Seluruh data merchant, transaksi, pembayar, dan kasus bersifat **sintetis**. Purwarupa tidak terhubung dengan sistem Bank Indonesia, PPATK, maupun PJP, dan tidak dipakai sebagai bukti akurasi. Angka nasional dan provinsi berasal dari publikasi resmi BI, PPATK, dan BPS.
+
+Dirancang dengan arsitektur web murni (HTML/CSS/JS tanpa *build step*) agar ringan, transparan, dan dapat dijalankan langsung di peramban maupun GitHub Pages.
 
 ## Cara Menjalankan
 Jalankan peladen HTTP statis di folder ini:
@@ -19,6 +28,7 @@ Lalu buka `http://localhost:8765/` di peramban. Untuk publikasi di GitHub Pages,
 - `assets/js/ui.js` — Sistem komponen visual, ikonografi vektor, tipologi pengawasan perbankan, dekomposisi bobot skor, dan grafik SVG publikasi.
 - `assets/js/app-core.js` — Kerangka aplikasi *enterprise* (*Sidebar* navigasi, *Top Command Bar* dengan pencarian instan global, *Role Switcher* 1-klik lintas instansi, indeks spasial 38 provinsi & 514 kabupaten/kota, serta manajemen berkas kasus).
 - `assets/js/v-home.js`, `v-merchant.js`, `v-kasus.js`, `v-bukti.js`, `app.js` — Modul tampilan halaman dan *router*.
+- `assets/js/v-borneo.js` — Halaman **Konteks Kalimantan** (`#/kalimantan`): profil lima provinsi, skenario salah tandai satu sinyal vs dua dari tiga, pembanding lokal, audit proksi LTKM, dan lapisan komunitas mahasiswa.
 
 ---
 
@@ -33,6 +43,6 @@ Pengguna atau dewan juri dapat beralih peran secara instan melalui **Dok Peran A
 
 ## Fitur Utama
 - **Surveilans Multi-Layer (Tiga Pilar Sinyal J · P · K) & Perlindungan UMKM:** Memastikan usaha malam (*angkringan* / kopi), transaksi nominal seragam (konter pulsa / token listrik), dan lonjakan musiman/acara lokal tetap berada di **Level Hijau**.
-- **Pembanding Kontekstual 3-Lapis & Peta Interaktif 514 Wilayah:** Menggabungkan peta vektor interaktif 38 provinsi dan peta *choropleth* 514 kabupaten/kota berbasis 17 lapangan usaha PDRB BPS (*Ward CLR K=4*, *Hopkins Statistic* = `0,8087`).
+- **Pembanding Kontekstual 3-Lapis & Peta Interaktif 514 Wilayah:** Menggabungkan peta vektor interaktif 38 provinsi dan peta *choropleth* 514 kabupaten/kota berbasis 17 lapangan usaha PDRB BPS (*Ward CLR K=4*; stabilitas rendah, ARI *bootstrap* 0,428, sehingga dipakai sebagai konteks, bukan pembanding tetap).
 - **Simulasi Risiko Berbasis Teorema Bayes:** Menguji sensitivitas tingkat kesalahan positif palsu (*FPR*), kemampuan deteksi (*Sensitivity*), prevalensi, aturan gabungan 2-dari-3 sinyal, serta estimasi nilai transaksi bruto UMKM yang berpotensi tertunda.
 - **Tata Kelola Kepatuhan Hukum:** Selaras dengan **UU No. 8 Tahun 2010** (Pasal 25 batas lapor LTKM 3 hari kerja, Pasal 26 batas penundaan 5 hari kerja, Pasal 67 hak keberatan), **PBI No. 10 Tahun 2024**, dan **PADG No. 15 Tahun 2025**.

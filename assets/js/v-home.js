@@ -28,9 +28,9 @@
       A.statusBarHtml() +
       '<main class="page anim" style="padding-top:16px">' +
         '<div class="hello" style="margin-bottom:12px">' +
-          '<div class="hello-eyebrow">SISTEM PENAPISAN RISIKO QRIS &middot; BANK INDONESIA</div>' +
+          '<div class="hello-eyebrow">PURWARUPA PENAPISAN MERCHANT QRIS &middot; BORNEO IMPACT</div>' +
           '<div class="hello-big" style="font-size:24px;margin:6px 0">TAPIS Mobile</div>' +
-          '<p style="margin:0;font-size:12px;color:rgba(226,232,240,0.9)">Memutus deposit judi daring tanpa menjerat 44,86 juta UMKM ekosistem QRIS.</p>' +
+          '<p style="margin:0;font-size:12px;color:rgba(226,232,240,0.9)">Menapis deposit judi daring secara berkeadilan bagi 44,86 juta merchant QRIS, 96,68% di antaranya UMKM.</p>' +
         '</div>' +
         '<div class="card role-demo-card">' +
           '<div class="rd-head">' +
@@ -256,10 +256,20 @@
         A.stat('Pangsa Frek. Deposit QRIS', cu(87.66, 2, '', '%'), 'resmi', 'PPATK Sem I 2026 (198,8 jt trx)') +
         A.stat('Rata-rata Deposit QRIS', cu(Math.round(H.deposit.rata2_qris_rp), 0, 'Rp'), 'hitungan', 'Di bawah rata-rata QRIS (Rp89rb)') +
         A.stat('Populasi Merchant QRIS', cu(H.qris.merchant_juta, 2, '', ' Jt'), 'resmi', 'Bank Indonesia (96,68% UMKM)') +
-        A.stat('Klaster Wilayah PDRB', '514 Wilayah', 'hitungan', '17 Sektor BPS · Hopkins 0,8087') +
+        A.stat('Klaster Wilayah PDRB', '514 Wilayah', 'hitungan', '17 sektor BPS · Ward CLR K = 4') +
       '</div>';
 
-    var body = demoBanner + heroCard + actionsHtml + quickTiles + sebaranCard + pilarCard + macroGrid;
+    var borneoCard =
+      '<a class="act-card act-blue" href="#/kalimantan" style="margin:0 0 14px">' +
+        '<div class="act-ic">' + icon('map') + '</div>' +
+        '<div class="act-body">' +
+          '<b>Konteks Kalimantan &middot; Borneo Impact</b>' +
+          '<span>56 kab/kota, pembanding lokal, dan skenario salah tandai lima provinsi</span>' +
+        '</div>' +
+        icon('chev', 'act-chev') +
+      '</a>';
+
+    var body = demoBanner + heroCard + borneoCard + actionsHtml + quickTiles + sebaranCard + pilarCard + macroGrid;
     shell('Beranda', esc(u.unit), body, { nav: 'beranda' });
   }
 
@@ -314,6 +324,7 @@
 
       '<div class="menu-group-card">' +
         A.menuLink('#/kasus', 'bell', 'Berkas Kasus & Notifikasi', 'Otorisasi 2 pejabat, Berita Acara & LTKM', openCases, 'ic-red') +
+        A.menuLink('#/kalimantan', 'map', 'Konteks Kalimantan', 'Borneo Impact: lima provinsi, 56 kab/kota, pembanding lokal', '56', 'ic-emerald') +
         A.menuLink('#/bukti/klaster', 'map', 'Peta & Klaster 514 Wilayah', 'Peta interaktif 38 provinsi & 514 kab/kota (Ward CLR)', '514', 'ic-blue') +
         A.menuLink('#/simulator/risiko', 'sliders', 'Simulasi Risiko & Level UMKM', 'Kalkulasi PPV Teorema Bayes & uji aturan 4 level', '', 'ic-gold') +
         A.menuLink('#/jejaring/' + (q.length ? q[0].m.id : 'M081'), 'net', 'Graf Jejaring Pembayar', 'Topologi konektivitas pembayar lintas toko', '', 'ic-purple') +
@@ -355,11 +366,11 @@
       ['hijau', 'Tidak ada kelompok sinyal kuat. Sinyal lemah (jam malam, nominal seragam, lonjakan sesaat) tidak mengubah level.', 'Tidak ada tindakan pembatasan.'],
       ['kuning', 'Tepat satu kelompok sinyal kuat (J, P, atau K) aktif.', 'Dipantau otomatis di latar belakang; merchant tidak dibatasi.'],
       ['oranye', 'Minimal dua dari tiga kelompok sinyal kuat aktif bersamaan.', 'Masuk antrean verifikasi sesuai skor prioritas dan kapasitas analis.'],
-      ['merah', 'Tidak pernah otomatis. Hanya setelah verifikasi manusia, bukti memadai, dan persetujuan dua pejabat berbeda.', 'Penundaan paling lama 5 hari kerja (UU 8/2010 Pasal 26), berita acara, dan hak keberatan (Pasal 67).']
+      ['merah', 'Tidak pernah otomatis. Hanya setelah verifikasi petugas, bukti memadai, dan persetujuan dua pejabat berbeda.', 'Penundaan paling lama 5 hari kerja (UU 8/2010 Pasal 26), berita acara, dan hak keberatan (Pasal 67).']
     ];
     var body =
       A.ltkmInfo(true) +
-      '<div class="card"><div class="card-tag">ARSITEKTUR KEPUTUSAN</div><h3>Empat Lapisan Terpisah</h3><ol class="small" style="padding-left:18px;margin:8px 0;line-height:1.6"><li><b>Sinyal (J, P, K)</b>: Diekstraksi secara objektif dari data transaksi &amp; konteks wilayah.</li><li><b>Skor Prioritas (0–100)</b>: Peringkat untuk mengurutkan antrean kerja analis, bukan peluang bersalah.</li><li><b>Level Penapisan</b>: Hijau, Kuning, Oranye berdasarkan konvergensi minimal 2 kelompok sinyal.</li><li><b>Keputusan Pemeriksaan</b>: Hanya oleh manusia melalui bukti lapangan/dokumen &amp; otorisasi 2 pejabat.</li></ol></div>' +
+      '<div class="card"><div class="card-tag">ARSITEKTUR KEPUTUSAN</div><h3>Empat Lapisan Terpisah</h3><ol class="small" style="padding-left:18px;margin:8px 0;line-height:1.6"><li><b>Sinyal (J, P, K)</b>: Diekstraksi secara objektif dari data transaksi &amp; konteks wilayah.</li><li><b>Skor Prioritas (0–100)</b>: Peringkat untuk mengurutkan antrean kerja analis, bukan peluang bersalah.</li><li><b>Level Penapisan</b>: Hijau, Kuning, Oranye berdasarkan konvergensi minimal 2 kelompok sinyal.</li><li><b>Keputusan Pemeriksaan</b>: Hanya oleh petugas melalui bukti lapangan/dokumen &amp; otorisasi 2 pejabat.</li></ol></div>' +
       '<div class="card"><div class="card-tag">TAKSONOMI LEVEL</div><h3>Empat Level Penapisan</h3>' + lv.map(function (l) { return '<div class="reason"><div>' + level(l[0], true) + '<p class="mt8"><b>Syarat:</b> ' + l[1] + '</p><p><b>Tindakan:</b> ' + l[2] + '</p></div></div>'; }).join('') + '</div>' +
       '<div class="card"><div class="card-tag">METODOLOGI STATISTIK</div><h3>Tiga Pilar Sinyal Kuat</h3><div class="reason"><span class="ic on">J</span><div><b>Jejaring Pembayar</b><p>Proporsi pembayar lintas merchant (derajat &ge;3), tautan antar-merchant (&ge;6 pembayar sama), ukuran komponen graf, serta fan-in/fan-out. Bila ID pembayar &lt;70%, dicatat sebagai "Data Tidak Memadai".</p></div></div><div class="reason"><span class="ic on">P</span><div><b>Perilaku Relatif Sebaya 3-Lapis</b><p>Membandingkan merchant pada <b>Klaster Ekonomi Wilayah &rarr; Kategori MCC &rarr; Skala Usaha</b> menggunakan Robust Z (Iglewicz &amp; Hoaglin, 1993) dan CUSUM Atas (Page, 1954; k = ' + T.CONFIG.cusum.k + ', h = ' + T.CONFIG.cusum.h + ').</p></div></div><div class="reason"><span class="ic on">K</span><div><b>Profil &amp; Konteks Wilayah</b><p>Umur merchant (&lt;60 hari dengan volume &gt;3x P90 sebaya), deviasi nominal tiket rata-rata, dan kecocokan daftar rujukan.</p></div></div>' +
       '<p class="note mt8">Skor prioritas = 100 &times; &Sigma;(bobot &times; persentil). Bobot: Jejaring (' + W.jaringan + '), Sebaya (' + W.sebaya + '), Perubahan (' + W.perubahan + '), Profil (' + W.profil + '), Daftar (' + W.daftar + ').</p></div>';

@@ -36,11 +36,11 @@
         '<div class="card-head-row"><div><div class="card-tag">SINTESIS EMPIRIS NOTEBOOK RISET</div><h3>Tiga Temuan Kunci Landasan TAPIS</h3></div>' + badge('hitungan') + '</div>' +
         '<div class="reason"><span class="ic on">M1</span><div><b>Frekuensi Melonjak (+139,95%), Nominal Mengecil (-47,49%)</b><p>Dekomposisi logaritmik Kitagawa (1955): kenaikan nilai deposit Sem I 2025 ke Sem I 2026 (+Rp4,55 T) didorong efek frekuensi (<b>+Rp18,68 T</b>) yang diredam penurunan rata-rata nominal (<b>-Rp14,13 T</b>). Rata-rata deposit via QRIS (<b>' + rp(d.rata2_qris_rp) + '</b>) lebih kecil dari rata-rata belanja QRIS nasional (<b>' + rp(H.qris.rata2_transaksi_rp) + '</b>).</p><a class="small font-bold" href="#/bukti/m1">Buka Dekomposisi M1 &rarr;</a></div></div>' +
         '<div class="reason"><span class="ic on">M2</span><div><b>Tren LTKM Perjudian Menurun Signifikan (Jun 2024 – Sep 2026)</b><p>Uji Mann-Kendall TFPW menghasilkan <b>Z = ' + idn(m.mk_tfpw_Z, 3) + ' (p = ' + idn(m.mk_tfpw_p, 4) + ')</b> dengan kemiringan Sen <b>' + idn(m.sen_persen_per_bulan, 2) + '%/bulan</b>. Segmentasi BIC menandai ' + m.patah_bic.map(bln).join(' & ') + '.</p><a class="small font-bold" href="#/bukti/m2">Buka Deret Waktu M2 &rarr;</a></div></div>' +
-        '<div class="reason"><span class="ic on">M3</span><div><b>Paradoks Base-Rate Bayes: Bahaya Ambang Tunggal</b><p>Pada 44,86 juta merchant dan prevalensi proksi <b>' + idn(m3.prevalensi_proxy_persen, 4) + '%</b>, mencapai PPV 50% menuntut FPR &le; <b>' + idn(m3.fpr_maks_ppv50_skenario_proxy_persen, 4) + '%</b>. Karena itu TAPIS mewajibkan <b>konvergensi 2-dari-3 sinyal (J, P, K)</b> dan verifikasi manusia.</p><a class="small font-bold" href="#/bukti/m3">Buka Kurva Bayes M3 &rarr;</a></div></div>' +
+        '<div class="reason"><span class="ic on">M3</span><div><b>Paradoks Base-Rate Bayes: Bahaya Ambang Tunggal</b><p>Pada 44,86 juta merchant dan prevalensi proksi <b>' + idn(m3.prevalensi_proxy_persen, 4) + '%</b>, mencapai PPV 50% menuntut FPR &le; <b>' + idn(m3.fpr_maks_ppv50_skenario_proxy_persen, 4) + '%</b>. Karena itu TAPIS mewajibkan <b>konvergensi 2-dari-3 sinyal (J, P, K)</b> dan verifikasi petugas.</p><a class="small font-bold" href="#/bukti/m3">Buka Kurva Bayes M3 &rarr;</a></div></div>' +
       '</div>' +
       '<div class="card">' +
         '<div class="card-head-row"><div><div class="card-tag">KONTEKS SPASIAL 514 WILAYAH</div><h3>Segmentasi Struktur Ekonomi PDRB</h3></div><span class="badge b-resmi">Ward K=4</span></div>' +
-        '<p class="hint">Mengelompokkan 514 kabupaten/kota menurut 17 lapangan usaha PDRB BPS (Hopkins = <b>0,8087</b>) sebagai Lapis 1 pembanding kontekstual.</p>' +
+        '<p class="hint">Mengelompokkan 514 kabupaten/kota menurut 17 lapangan usaha PDRB BPS sebagai konteks pembanding. Stabilitas K = 4 rendah (ARI bootstrap 0,428), sehingga klaster nasional tidak dipakai sebagai pembanding tetap.</p>' +
         '<div class="mt8">' +
           R.klaster.profil.map(function (p) {
             return '<div class="sb-row">' +
@@ -301,7 +301,7 @@
     var kl = R.klaster;
     return '<div class="grid2 mb12">' +
         A.stat('Cakupan Spasial', '514 Kab/Kota', 'resmi', '38 Provinsi · 0 missing') +
-        A.stat('Hopkins Statistic', idn(kl.hopkins, 4), 'hitungan', 'Ruang CLR (>0,75 kuat)') +
+        A.stat('Stabilitas K = 4', '0,428', 'hitungan', 'Rata-rata ARI bootstrap (rendah)') +
         A.stat('Klaster 1 (Pertanian)', '292 Wilayah', 'hitungan', '56,81% kab/kota (#013590)') +
         A.stat('Klaster 2, 3 &amp; 4', '222 Wilayah', 'hitungan', '17 K2 · 162 K3 · 43 K4') +
       '</div>' +
@@ -751,7 +751,7 @@
   function simLevel() {
     var el = A.app.querySelector('#simbody'), J = sim.jdata && sim.J, n = (J ? 1 : 0) + (sim.P ? 1 : 0) + (sim.K ? 1 : 0);
     var r = T.tentukanLevel({ nGroups: n, weak: { malam: sim.malam, seragam: sim.seragam, sesaat: sim.sesaat } }), lv = r.level;
-    var why = r.alasan + (lv === 'oranye' ? ' Pembatasan (Merah) tetap wajib melalui verifikasi bukti manusia dan persetujuan 2 pejabat.' : '') + (!sim.jdata ? ' Pilar J berstatus Data Tidak Memadai.' : '');
+    var why = r.alasan + (lv === 'oranye' ? ' Pembatasan (Merah) tetap wajib melalui verifikasi bukti oleh petugas dan persetujuan 2 pejabat.' : '') + (!sim.jdata ? ' Pilar J berstatus Data Tidak Memadai.' : '');
     var pres = Object.keys(PRESETS).map(function (k) {
       return '<button type="button" class="' + (sim.preset === k ? 'on' : '') + '" data-p="' + k + '"><b>' + PRESETS[k].n + '</b><span>' + PRESETS[k].d + '</span></button>';
     }).join('');
@@ -872,7 +872,7 @@
       '<div class="card">' +
         '<div class="card-tag">DAMPAK LIKUIDITAS UMKM</div><h3>Nilai Transaksi Bruto Tertunda</h3>' +
         '<div class="stat mt8"><div class="lab">FP &times; GMV Harian &times; Durasi &times; Porsi</div><div class="val num" id="amb-bruto-val">Rp0 miliar</div></div>' +
-        '<p class="note mt8">Merupakan transaksi bruto yang berpotensi tertunda sementara apabila dilakukan pembatasan naif tanpa verifikasi manusia.</p>' +
+        '<p class="note mt8">Merupakan transaksi bruto yang berpotensi tertunda sementara apabila dilakukan pembatasan naif tanpa verifikasi petugas.</p>' +
       '</div>';
 
     function updateAmbangDOM() {

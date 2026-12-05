@@ -2,7 +2,7 @@
    (1) hitungSinyal   : sinyal J (Jejaring), P (Perilaku), K (Profil/Konteks) + sinyal lemah + catatan data
    (2) hitungPrioritas: skor peringkat 0-100 (bobot rancangan awal, BUKAN hasil estimasi empiris)
    (3) tentukanLevel  : Hijau / Kuning / Oranye hasil penapisan otomatis. Merah TIDAK pernah dihasilkan di sini.
-   (4) susunAntrean   : antrean pemeriksaan sadar kapasitas. Keputusan tindakan hanya lewat pemeriksaan manusia (lihat app.js).
+   (4) susunAntrean   : antrean pemeriksaan sadar kapasitas. Keputusan tindakan hanya lewat pemeriksaan petugas (lihat app.js).
    Semua parameter di CONFIG bersifat rancangan awal dan belum dikalibrasi dengan data berlabel. */
 (function (root) {
   'use strict';
@@ -118,7 +118,7 @@
   // ---------- (3) level penapisan ----------
   function tentukanLevel(m) {
     var n = m.nGroups, weakAny = m.weak.malam || m.weak.seragam || m.weak.sesaat;
-    if (n >= 2) return { level: 'oranye', alasan: n + ' dari 3 kelompok sinyal aktif: masuk antrean verifikasi manusia.' };
+    if (n >= 2) return { level: 'oranye', alasan: n + ' dari 3 kelompok sinyal aktif: masuk antrean verifikasi petugas.' };
     if (n === 1) return { level: 'kuning', alasan: 'Satu kelompok sinyal aktif: dipantau otomatis, tidak masuk antrean.' };
     if (weakAny) return { level: CONFIG.weakOnlyLevel, alasan: 'Hanya sinyal lemah (jam, nominal seragam, atau lonjakan sesaat). Ini ciri usaha yang wajar dan tidak dianggap risiko.' };
     return { level: 'hijau', alasan: 'Tidak ada sinyal yang perlu ditindaklanjuti.' };

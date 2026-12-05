@@ -1,4 +1,4 @@
-/* TAPIS: manajemen berkas kasus pemeriksaan manusia, otorisasi ganda 2 pejabat (Dual-Control), berita acara & LTKM, serta dashboard pengawasan Bank Indonesia (Mobile Flagship Architecture). */
+/* TAPIS: manajemen berkas kasus pemeriksaan petugas, otorisasi ganda 2 pejabat (Dual-Control), berita acara & LTKM, serta dashboard pengawasan Bank Indonesia (Mobile Flagship Architecture). */
 (function () {
   'use strict';
   var A = window.A, T = A.T, U = A.U, H = A.H, R = A.R, S = A.S, icon = U.icon, idn = U.idn, esc = U.esc, badge = U.badge, level = U.level;
@@ -8,7 +8,7 @@
     return '<details class="info"' + (open ? ' open' : '') + '>' +
       '<summary><span class="q">' + icon('help') + '</span><span>Protokol LTKM &amp; Kepatuhan UU No. 8 Tahun 2010<small>Pelaporan ke PPATK &amp; Pengawasan Sistem Pembayaran BI</small></span>' + icon('chev', 'dd') + '</summary>' +
       '<div class="bd">' +
-        '<p><b>LTKM (Laporan Transaksi Keuangan Mencurigakan)</b> wajib disampaikan oleh PJP Pengakuisisi kepada <b>PPATK</b> setelah verifikasi bukti manusia memadai.</p>' +
+        '<p><b>LTKM (Laporan Transaksi Keuangan Mencurigakan)</b> wajib disampaikan oleh PJP Pengakuisisi kepada <b>PPATK</b> setelah verifikasi bukti oleh petugas memadai.</p>' +
         '<ul>' +
           '<li><b>Pemisahan Peran:</b> PJP memverifikasi merchant; LTKM dikirim ke <b>PPATK</b>; <b>Bank Indonesia</b> mengawasi tata kelola PJP dan perlindungan UMKM.</li>' +
           '<li><b>Batas Waktu LTKM (Pasal 25 ayat 1):</b> Maksimal <b>3 hari kerja</b> sejak unsur TKM diketahui pejabat kepatuhan.</li>' +
@@ -78,7 +78,7 @@
         '<div class="list mt8">' + (list.map(A.caseRow).join('') || '<div class="empty">Tidak ada berkas kasus pada kategori ini.</div>') + '</div>' +
       '</div>';
 
-    shell(u.role === 'ppatk' ? 'LTKM Masuk (PPATK)' : 'Berkas Kasus & Audit', 'Verifikasi bukti manusia & otorisasi 2 pejabat', body, { nav: u.role === 'ppatk' ? 'ltkm' : 'kasus' });
+    shell(u.role === 'ppatk' ? 'LTKM Masuk (PPATK)' : 'Berkas Kasus & Audit', 'Verifikasi bukti oleh petugas & otorisasi 2 pejabat', body, { nav: u.role === 'ppatk' ? 'ltkm' : 'kasus' });
     A.app.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { kFilter = b.dataset.f; viewKasus(); }; });
   }
 
@@ -370,7 +370,7 @@
             return '<tr><td><b>' + esc(r.p) + '</b></td><td class="r num">' + (r.lt ? r.tepat + '/' + r.lt : '-') + '</td><td class="r num">' + (r.pend ? r.lewat + '/' + r.pend : '0/0') + '</td><td class="r num">' + r.keb + '</td><td class="r num">' + (r.selesai ? r.tt + '/' + r.selesai : '-') + '</td></tr>';
           }).join('') +
         '</tbody></table></div>' +
-        '<p class="note mt8"><b>Prinsip Proporsionalitas:</b> Kasus <i>Tidak Terbukti</i> menunjukkan bekerjanya verifikasi manusia menyaring positif palsu.</p>' +
+        '<p class="note mt8"><b>Prinsip Proporsionalitas:</b> Kasus <i>Tidak Terbukti</i> menunjukkan bekerjanya verifikasi petugas menyaring positif palsu.</p>' +
       '</div>' +
 
       '<div class="card">' +
